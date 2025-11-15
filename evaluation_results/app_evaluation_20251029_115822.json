@@ -1,0 +1,251 @@
+{
+  "timestamp": "2025-10-29T11:58:22.329356",
+  "test_type": "APPLICATION_LEVEL",
+  "summary": {
+    "total_tests": 10,
+    "successful_tests": 8,
+    "failed_tests": 4,
+    "success_rate": 0.8,
+    "avg_latency": 12.449106931686401,
+    "avg_first_token": 3.7837361097335815
+  },
+  "results": [
+    {
+      "name": "Alapvető kérdés-válasz folyamat",
+      "steps": [
+        {
+          "query": "Mennyi a maximális napi vezetési idő?",
+          "response_length": 116,
+          "first_token_time": 3.1400938034057617,
+          "total_time": 3.904323101043701,
+          "content_check": {
+            "found": [
+              "9 óra"
+            ],
+            "missing": [
+              "10 óra"
+            ],
+            "coverage": 0.5
+          },
+          "passed": true
+        }
+      ],
+      "total_time": 3.904323101043701,
+      "success": true,
+      "latency_exceeded": false
+    },
+    {
+      "name": "Többlépéses beszélgetés",
+      "steps": [
+        {
+          "query": "Mennyi a maximális napi vezetési idő?",
+          "response_length": 117,
+          "first_token_time": 2.812547445297241,
+          "total_time": 3.8074495792388916,
+          "content_check": {
+            "found": [
+              "9 óra"
+            ],
+            "missing": [],
+            "coverage": 1.0
+          },
+          "passed": true
+        },
+        {
+          "query": "És heti szinten?",
+          "error": "404 Client Error: NOT FOUND for url: http://localhost:5000/api/query",
+          "passed": false
+        },
+        {
+          "query": "Mi a helyzet a pihenőidővel?",
+          "response_length": 969,
+          "first_token_time": 4.449530363082886,
+          "total_time": 12.839237928390503,
+          "content_check": {
+            "found": [
+              "pihenő"
+            ],
+            "missing": [
+              "11 óra"
+            ],
+            "coverage": 0.5
+          },
+          "passed": true
+        }
+      ],
+      "total_time": 18.996643781661987,
+      "success": false,
+      "latency_exceeded": true
+    },
+    {
+      "name": "Összetett kérdés feldolgozása",
+      "steps": [
+        {
+          "query": "Elmagyarázod részletesen a napi vezetési és pihenési idők szabályozását, beleértve a kivételeket is?",
+          "response_length": 1581,
+          "first_token_time": 3.7752954959869385,
+          "total_time": 29.830487728118896,
+          "content_check": {
+            "found": [
+              "vezetési idő",
+              "pihenőidő",
+              "9 óra",
+              "11 óra"
+            ],
+            "missing": [],
+            "coverage": 1.0
+          },
+          "passed": true
+        }
+      ],
+      "total_time": 29.830487728118896,
+      "success": true,
+      "latency_exceeded": true
+    },
+    {
+      "name": "Hibaüzenet kezelés - üres kérdés",
+      "steps": [
+        {
+          "query": "",
+          "expected_error": true,
+          "got_error": true,
+          "passed": true
+        }
+      ],
+      "total_time": 2.0443227291107178,
+      "success": true,
+      "latency_exceeded": true
+    },
+    {
+      "name": "Irreleváns kérdés kezelése",
+      "steps": [
+        {
+          "query": "Mi a főváros Japánban?",
+          "error": "404 Client Error: NOT FOUND for url: http://localhost:5000/api/query",
+          "passed": false
+        }
+      ],
+      "total_time": 2.8174612522125244,
+      "success": false,
+      "latency_exceeded": false
+    },
+    {
+      "name": "Magyar specifikus karakterek kezelése",
+      "steps": [
+        {
+          "query": "Milyen időtartamú szüneteket kell tartani?",
+          "response_length": 572,
+          "first_token_time": 3.1313729286193848,
+          "total_time": 8.264453887939453,
+          "content_check": {
+            "found": [
+              "szünet"
+            ],
+            "missing": [
+              "pihenő"
+            ],
+            "coverage": 0.5
+          },
+          "passed": true
+        }
+      ],
+      "total_time": 8.265353918075562,
+      "success": true,
+      "latency_exceeded": true
+    },
+    {
+      "name": "Számok és mértékegységek pontossága",
+      "steps": [
+        {
+          "query": "Sorold fel az összes időtartamot a szabályozásban!",
+          "response_length": 1021,
+          "first_token_time": 3.098446846008301,
+          "total_time": 20.520294189453125,
+          "content_check": {
+            "found": [
+              "óra",
+              "perc"
+            ],
+            "missing": [],
+            "coverage": 1.0
+          },
+          "passed": true
+        }
+      ],
+      "total_time": 20.520294189453125,
+      "success": true,
+      "latency_exceeded": true
+    },
+    {
+      "name": "Kontextus relevanciájának ellenőrzése",
+      "steps": [
+        {
+          "query": "Milyen dokumentumok szükségesek?",
+          "response_length": 692,
+          "first_token_time": 3.006826400756836,
+          "total_time": 5.247565507888794,
+          "content_check": {
+            "found": [
+              "dokumentum"
+            ],
+            "missing": [
+              "tahográf"
+            ],
+            "coverage": 0.5
+          },
+          "passed": true
+        }
+      ],
+      "total_time": 5.249567985534668,
+      "success": true,
+      "latency_exceeded": true
+    },
+    {
+      "name": "Hosszú válasz generálás",
+      "steps": [
+        {
+          "query": "Írd le részletesen a TRACE II projekt tartalmát és célját!",
+          "response_length": 1405,
+          "first_token_time": 3.560073137283325,
+          "total_time": 9.471760749816895,
+          "content_check": {
+            "found": [
+              "TRACE",
+              "projekt"
+            ],
+            "missing": [],
+            "coverage": 1.0
+          },
+          "passed": true
+        }
+      ],
+      "total_time": 9.471760749816895,
+      "success": true,
+      "latency_exceeded": false
+    },
+    {
+      "name": "Párhuzamos fogalmak megkülönböztetése",
+      "steps": [
+        {
+          "query": "Mi a különbség a pihenő és a szünet között?",
+          "response_length": 460,
+          "first_token_time": 3.2957024574279785,
+          "total_time": 5.707282781600952,
+          "content_check": {
+            "found": [
+              "pihenő",
+              "szünet",
+              "különbség"
+            ],
+            "missing": [],
+            "coverage": 1.0
+          },
+          "passed": true
+        }
+      ],
+      "total_time": 5.708285331726074,
+      "success": true,
+      "latency_exceeded": true
+    }
+  ]
+}

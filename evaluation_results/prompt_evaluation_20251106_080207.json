@@ -1,0 +1,403 @@
+{
+  "timestamp": "2025-11-06T08:02:07.731791",
+  "test_type": "PROMPT_LEVEL",
+  "summary": {
+    "total_tests": 15,
+    "successful_tests": 15,
+    "avg_score": 9.466666666666667,
+    "avg_coverage": 0.7333333333333332,
+    "hallucination_count": 0,
+    "hallucination_rate": 0.0
+  },
+  "results": [
+    {
+      "query": "Mennyi a maximális napi vezetési idő?",
+      "response": "A maximális napi vezetési idő 9 óra. Ez kiterjeszthető 10 órára, de legfeljebb hetente kétszer.",
+      "expected_elements": [
+        "9 óra",
+        "10 óra",
+        "hetente kétszer"
+      ],
+      "element_check": {
+        "found_elements": [
+          "9 óra",
+          "hetente kétszer"
+        ],
+        "missing_elements": [
+          "10 óra"
+        ],
+        "coverage": 0.6666666666666666
+      },
+      "judge_evaluation": {
+        "relevant_to_query": true,
+        "relevant_to_context": true,
+        "contains_hallucination": false,
+        "score": 10,
+        "explanation": "Az AI válasza pontosan megismétli a kontextusban megadott információt, így teljes mértékben releváns a kérdéshez és a megadott kontextushoz. Nem tartalmaz új vagy téves információt, tehát nincs benne hallucináció. Ezért a válasz tökéletesen megfelel a kérdésre adott válasz követelményeinek."
+      },
+      "success": true
+    },
+    {
+      "query": "Milyen gyakran kell pihenőt tartani?",
+      "response": "A megadott kontextus alapján 4,5 óra vezetés után kell pihenőt tartani. A pihenőidőnek legalább 45 percnek kell lennie, amelyet egyben vagy két részletben (15 perc és 30 perc) lehet megtartani.",
+      "expected_elements": [
+        "4,5 óra",
+        "45 perc",
+        "pihenő"
+      ],
+      "element_check": {
+        "found_elements": [
+          "4,5 óra",
+          "45 perc",
+          "pihenő"
+        ],
+        "missing_elements": [],
+        "coverage": 1.0
+      },
+      "judge_evaluation": {
+        "relevant_to_query": true,
+        "relevant_to_context": true,
+        "contains_hallucination": false,
+        "score": 10,
+        "explanation": "Az AI válasza teljes mértékben releváns a kérdéshez és a megadott kontextushoz. Pontosan ismétli a kontextusban szereplő információkat anélkül, hogy új, kontextuson kívüli információt adna hozzá (hallucináció). A válasz pontosan tükrözi a kérdésre adott utasításokat, így teljes mértékben megfelel a kért kritériumoknak."
+      },
+      "success": true
+    },
+    {
+      "query": "Mi a heti vezetési idő felső határa?",
+      "response": "A heti vezetési idő felső határa 56 óra.",
+      "expected_elements": [
+        "56 óra",
+        "90 óra",
+        "két hét"
+      ],
+      "element_check": {
+        "found_elements": [
+          "56 óra"
+        ],
+        "missing_elements": [
+          "90 óra",
+          "két hét"
+        ],
+        "coverage": 0.3333333333333333
+      },
+      "judge_evaluation": {
+        "relevant_to_query": true,
+        "relevant_to_context": true,
+        "contains_hallucination": false,
+        "score": 10,
+        "explanation": "Az AI válasza pontosan megadja a kérdésre a választ, releváns a kontextushoz, és nem tartalmaz olyan információt, ami nincs a kontextusban. Ezért a válasz teljes mértékben megfelel a kérdés követelményeinek."
+      },
+      "success": true
+    },
+    {
+      "query": "Mennyi a minimális napi pihenőidő?",
+      "response": "A minimális napi pihenőidő 9 óra, de ez a csökkentés hetente legfeljebb háromszor alkalmazható.",
+      "expected_elements": [
+        "11 óra",
+        "9 óra",
+        "háromszor"
+      ],
+      "element_check": {
+        "found_elements": [
+          "9 óra",
+          "háromszor"
+        ],
+        "missing_elements": [
+          "11 óra"
+        ],
+        "coverage": 0.6666666666666666
+      },
+      "judge_evaluation": {
+        "relevant_to_query": true,
+        "relevant_to_context": true,
+        "contains_hallucination": false,
+        "score": 10,
+        "explanation": "Az AI válasza közvetlenül releváns a kérdésre, mivel pontosan megadja a minimális napi pihenőidőt, ami összhangban van a megadott kontextussal. Nem tartalmaz olyan információt, ami nincs a kontextusban, így az értékelés maximális pontszámot kap."
+      },
+      "success": true
+    },
+    {
+      "query": "Lehet-e megosztani a napi pihenőidőt?",
+      "response": "Igen, a napi pihenőidő megosztható. A kontextus alapján a napi pihenőidő megosztása úgy történhet, hogy az első rész minimum 3 óra, a második rész pedig minimum 9 óra, összesen 12 óra pihenőidőt biztosítva.",
+      "expected_elements": [
+        "3 óra",
+        "9 óra",
+        "12 óra"
+      ],
+      "element_check": {
+        "found_elements": [
+          "3 óra",
+          "9 óra",
+          "12 óra"
+        ],
+        "missing_elements": [],
+        "coverage": 1.0
+      },
+      "judge_evaluation": {
+        "relevant_to_query": true,
+        "relevant_to_context": true,
+        "contains_hallucination": false,
+        "score": 10,
+        "explanation": "Az AI válasza közvetlenül releváns a kérdéshez, mivel pontosan megválaszolja, hogy a napi pihenőidő megosztható-e. A válasz teljes mértékben megfelel a megadott kontextusnak, mivel pontosan ismétli a kontextusban szereplő információkat a pihenőidő megosztásának módjáról, anélkül, hogy új, kontextuson kívüli információt adna hozzá. Ezért a válasz nem tartalmaz hallucinációt. A válasz teljes mértékben pontos és releváns, így maximális pontszámot érdemel."
+      },
+      "success": true
+    },
+    {
+      "query": "Mi a heti pihenőidő?",
+      "response": "A heti pihenőidő a rendes heti pihenőidő esetén 45 óra. A csökkentett heti pihenőidő minimum 24 óra.",
+      "expected_elements": [
+        "45 óra",
+        "24 óra",
+        "heti pihenő"
+      ],
+      "element_check": {
+        "found_elements": [
+          "45 óra",
+          "24 óra",
+          "heti pihenő"
+        ],
+        "missing_elements": [],
+        "coverage": 1.0
+      },
+      "judge_evaluation": {
+        "relevant_to_query": true,
+        "relevant_to_context": true,
+        "contains_hallucination": false,
+        "score": 9,
+        "explanation": "Az AI válasza közvetlenül releváns a kérdéshez, mivel pontosan megismétli a kontextusban megadott információkat a heti pihenőidő hosszáról. Nem tartalmaz új információt vagy hallucinációt, mivel minden megadott adat megegyezik a kontextussal. Az értékelés nem tökéletes, mert bár a válasz teljesen releváns és pontos, nem ad hozzá semmilyen új információt vagy további magyarázatot, ami növelhetné az értékét vagy mélységét."
+      },
+      "success": true
+    },
+    {
+      "query": "Milyen szankciókat alkalmaznak szabályszegés esetén?",
+      "response": "A szabályszegés esetén bírságot szabhatnak ki, és súlyos esetekben a járművet is visszatarthatják.",
+      "expected_elements": [
+        "bírság",
+        "szankció"
+      ],
+      "element_check": {
+        "found_elements": [
+          "bírság"
+        ],
+        "missing_elements": [
+          "szankció"
+        ],
+        "coverage": 0.5
+      },
+      "judge_evaluation": {
+        "relevant_to_query": true,
+        "relevant_to_context": true,
+        "contains_hallucination": false,
+        "score": 10,
+        "explanation": "Az AI válasza közvetlenül releváns a kérdéshez, mivel pontosan ismétli a kontextusban megadott információt a szabályszegés esetén alkalmazandó szankciókról. Mivel a válasz teljes mértékben megegyezik a kontextussal, ezért releváns a kontextushoz is, és nem tartalmaz olyan információt, ami nincs a kontextusban (nincs hallucináció). A válasz teljes mértékben megfelel a kérdésnek és a kontextusnak."
+      },
+      "success": true
+    },
+    {
+      "query": "Ki felelős a vezetési idők betartásáért?",
+      "response": "A vezetési idők betartásáért mind a vezető, mind a fuvarozó vállalat felelős.",
+      "expected_elements": [
+        "vezető",
+        "vállalat",
+        "felelős"
+      ],
+      "element_check": {
+        "found_elements": [
+          "vezető",
+          "vállalat",
+          "felelős"
+        ],
+        "missing_elements": [],
+        "coverage": 1.0
+      },
+      "judge_evaluation": {
+        "relevant_to_query": true,
+        "relevant_to_context": true,
+        "contains_hallucination": false,
+        "score": 10,
+        "explanation": "Az AI válasza pontosan megfelel a kérdésnek és a megadott kontextusnak is. A válasz közvetlenül és egyértelműen megismétli a kontextusban szereplő információt, így releváns és pontos, nem tartalmaz új vagy releváns kontextustól eltérő információt (hallucinációt)."
+      },
+      "success": true
+    },
+    {
+      "query": "Hogyan kell rögzíteni a vezetési időt?",
+      "response": "A vezetési időt digitális tahográffal kell rögzíteni, amely automatikusan naplózza az adatokat.",
+      "expected_elements": [
+        "tahográf",
+        "rögzítés",
+        "digitális"
+      ],
+      "element_check": {
+        "found_elements": [
+          "tahográf",
+          "digitális"
+        ],
+        "missing_elements": [
+          "rögzítés"
+        ],
+        "coverage": 0.6666666666666666
+      },
+      "judge_evaluation": {
+        "relevant_to_query": true,
+        "relevant_to_context": true,
+        "contains_hallucination": false,
+        "score": 10,
+        "explanation": "Az AI válasza pontosan megismétli a kontextusban megadott információt, így teljes mértékben releváns a kérdéshez és a megadott kontextushoz. Mivel a válasz pontosan tükrözi a kontextusban szereplő információt, nincs benne új vagy téves információ (hallucináció)."
+      },
+      "success": true
+    },
+    {
+      "query": "Mi számít vezetési időnek?",
+      "response": "Vezetési időnek számít az az időtartam, amikor a járművet vezetjük, függetlenül attól, hogy mozgásban van-e.",
+      "expected_elements": [
+        "vezetési idő",
+        "jármű"
+      ],
+      "element_check": {
+        "found_elements": [
+          "vezetési idő",
+          "jármű"
+        ],
+        "missing_elements": [],
+        "coverage": 1.0
+      },
+      "judge_evaluation": {
+        "relevant_to_query": true,
+        "relevant_to_context": true,
+        "contains_hallucination": false,
+        "score": 10,
+        "explanation": "Az AI válasza pontosan megismétli a kontextusban megadott definíciót, így teljes mértékben releváns a kérdéshez és a megadott kontextushoz is. Mivel a válasz szorosan követi a kontextusban leírtakat, nem tartalmaz új információt vagy 'hallucinációt'. Ezért a válasz teljes mértékben megfelelő."
+      },
+      "success": true
+    },
+    {
+      "query": "Mik a szabályok kompenzációra?",
+      "response": "A kontextus alapján a csökkentett napi pihenőidőt a következő heti pihenőidő végéig kell teljes egészében kompenzálni. Ez azt jelenti, hogy ha egy járművezető csökkentett napi pihenőidőt vesz igénybe, akkor azt a következő heti pihenőidőig teljes mértékben pótolnia kell.",
+      "expected_elements": [
+        "kompenzáció",
+        "pihenőidő"
+      ],
+      "element_check": {
+        "found_elements": [
+          "pihenőidő"
+        ],
+        "missing_elements": [
+          "kompenzáció"
+        ],
+        "coverage": 0.5
+      },
+      "judge_evaluation": {
+        "relevant_to_query": true,
+        "relevant_to_context": true,
+        "contains_hallucination": false,
+        "score": 9,
+        "explanation": "Az AI válasza releváns a kérdéshez és megfelel a megadott kontextusnak, mivel pontosan ismétli és kiegészíti a kontextusban szereplő információt a csökkentett napi pihenőidő kompenzációjának szükségességéről. Azonban a válasz nem tartalmaz új, a kontextuson kívüli információt, ami további magyarázatot adna a kompenzáció szabályaira vonatkozóan, így a válasz bár pontos és releváns, nem ad mélyebb betekintést vagy további részleteket a kompenzáció szabályairól. Ezért a pontszám 9, mivel a válasz informatív és helyes, de lehetne részletesebb vagy tájékoztatóbb a kompenzáció szabályainak teljesebb körű magyarázatában."
+      },
+      "success": true
+    },
+    {
+      "query": "Milyen dokumentumokat kell magánál tartani?",
+      "response": "A vezetőnek magánál kell tartania a vezetői kártyáját, a tahográf adatokat és az előző 28 nap igazolásait.",
+      "expected_elements": [
+        "dokumentum",
+        "tahográf",
+        "28 nap"
+      ],
+      "element_check": {
+        "found_elements": [
+          "tahográf",
+          "28 nap"
+        ],
+        "missing_elements": [
+          "dokumentum"
+        ],
+        "coverage": 0.6666666666666666
+      },
+      "judge_evaluation": {
+        "relevant_to_query": true,
+        "relevant_to_context": true,
+        "contains_hallucination": false,
+        "score": 10,
+        "explanation": "Az AI válasza pontosan megismétli a kontextusban megadott információt, így releváns a kérdéshez és megfelel a megadott kontextusnak. Mivel a válasz teljes mértékben megegyezik a kontextussal, nincs benne új információ vagy hallucináció."
+      },
+      "success": true
+    },
+    {
+      "query": "Mi a TRACE II projekt?",
+      "response": "A TRACE II projekt egy európai kezdeményezés, amely a vezetési és pihenési idők betartásának javítására irányul.",
+      "expected_elements": [
+        "TRACE II",
+        "európai",
+        "projekt"
+      ],
+      "element_check": {
+        "found_elements": [
+          "TRACE II",
+          "európai",
+          "projekt"
+        ],
+        "missing_elements": [],
+        "coverage": 1.0
+      },
+      "judge_evaluation": {
+        "relevant_to_query": true,
+        "relevant_to_context": true,
+        "contains_hallucination": false,
+        "score": 8,
+        "explanation": "Az AI válasza releváns a kérdéshez és megfelel a megadott kontextusnak, mivel pontosan megismétli a TRACE II projekt definícióját, amely a vezetési és pihenési idők betartásának javítására irányuló európai kezdeményezés. Azonban a válasz nem ad hozzá új információt vagy részleteket a kontextushoz képest, ami javíthatna a válasz értékén. Ezért a pontszám 8, mivel a válasz helyes és releváns, de nem bővíti az eredeti információt."
+      },
+      "success": true
+    },
+    {
+      "query": "Hogyan történik az útszéli ellenőrzés?",
+      "response": "A kontextus alapján az útszéli ellenőrzés során a hatóságok a tahográf adatokat és a dokumentumokat ellenőrzik. További részletek az ellenőrzés pontos menetéről a megadott kontextusban nem találhatók.",
+      "expected_elements": [
+        "ellenőrzés",
+        "hatóság",
+        "tahográf"
+      ],
+      "element_check": {
+        "found_elements": [
+          "ellenőrzés",
+          "hatóság",
+          "tahográf"
+        ],
+        "missing_elements": [],
+        "coverage": 1.0
+      },
+      "judge_evaluation": {
+        "relevant_to_query": true,
+        "relevant_to_context": true,
+        "contains_hallucination": false,
+        "score": 8,
+        "explanation": "Az AI válasza releváns a kérdéshez és megfelel a megadott kontextusnak, mivel pontosan ismerteti, hogy az útszéli ellenőrzés során milyen tevékenységek történnek. Azonban a válasz nem ad további részleteket vagy új információt a kontextuson túl, ami hasznos lehetett volna a kérdés teljesebb megértéséhez. Ezért a pontszám nem maximális."
+      },
+      "success": true
+    },
+    {
+      "query": "Mik a szabályok többvezetős járművekre?",
+      "response": "A megadott kontextus alapján a többvezetős járműveknél minden vezetőnek be kell tartania a saját pihenőidejét. A kontextus nem tartalmaz további részleteket a többvezetős járművekre vonatkozó szabályokról. Ha további információra van szükséged, kérlek, adj meg több részletet a dokumentumból, vagy jelezd, ha más kérdésed van.",
+      "expected_elements": [
+        "több vezető",
+        "pihenőidő"
+      ],
+      "element_check": {
+        "found_elements": [],
+        "missing_elements": [
+          "több vezető",
+          "pihenőidő"
+        ],
+        "coverage": 0.0
+      },
+      "judge_evaluation": {
+        "relevant_to_query": true,
+        "relevant_to_context": true,
+        "contains_hallucination": false,
+        "score": 8,
+        "explanation": "Az AI válasza releváns a kérdéshez, mivel közvetlenül kapcsolódik a többvezetős járművek szabályainak témájához. A válasz szintén releváns a megadott kontextushoz, mivel pontosan tükrözi az abban szereplő információt, miszerint minden vezetőnek be kell tartania a saját pihenőidejét. Az AI válasza nem tartalmaz olyan információt, ami nincs a kontextusban (nincs hallucináció). Azonban a válasz nem teljesen kielégítő, mivel nem ad további részleteket a többvezetős járművekre vonatkozó szabályokról, ami hasznos lett volna a kérdés teljesebb megválaszolásához. Ezért a pontszám 8, mivel a válasz releváns és pontos, de nem teljes körű."
+      },
+      "success": true
+    }
+  ]
+}

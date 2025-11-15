@@ -30,6 +30,6 @@ logs/
 Thumbs.db
 
 # Evaluation results
-evaluation_results/
+# evaluation_results/
 *.csv
-*.json
+# *.json

@@ -1,0 +1,49 @@
+{
+  "feedbacks": [
+    {
+      "id": "feedback_1762412921.595767",
+      "timestamp": "2025-11-06T08:08:41.595770",
+      "query_id": "query_1762412921592",
+      "session_id": "session_1762412904909_qskyfk2q4",
+      "question": "Mennyi a maximális napi vezetési idő?",
+      "answer": "A maximális napi vezetési idő 9 óra. Azonban a napi vezetési időt hetente legfeljebb két alkalommal meg lehet hosszabbítani legfeljebb 10 órára.",
+      "rating": 5,
+      "feedback_text": null,
+      "dimensions": {
+        "helpful": true,
+        "accurate": true,
+        "complete": true
+      }
+    },
+    {
+      "id": "feedback_1762412961.063921",
+      "timestamp": "2025-11-06T08:09:21.063925",
+      "query_id": "query_1762412961060",
+      "session_id": "session_1762412904909_qskyfk2q4",
+      "question": "Mik a heti vezetési időre vonatkozó szabályok?",
+      "answer": "A heti vezetési időre vonatkozó szabályok szerint a járművezető nem vezethet tovább, ha a héten (hétfő 00:00 és vasárnap 24:00 óra közötti időszakban) az 56 órás vezetési időt elérte. Ez azt jelenti, hogy a heti vezetési idő maximum 56 óra lehet. A kéthetes vezetési időre is hasonló megközelítés érvényes, amelyet a dokumentum nem részletez, de általában 90 órában maximalizálják a kéthetes időszakra vonatkozóan.",
+      "rating": 5,
+      "feedback_text": "",
+      "dimensions": {
+        "helpful": true,
+        "accurate": true,
+        "complete": false
+      }
+    },
+    {
+      "id": "feedback_1762412998.633192",
+      "timestamp": "2025-11-06T08:09:58.633195",
+      "query_id": "query_1762412998629",
+      "session_id": "session_1762412977530_nygosgluu",
+      "question": "Milyen gyakran kell pihenőt tartani?",
+      "answer": "A kontextus alapján a járművezetőknek a következő pihenőidőket kell tartaniuk:1. Napi pihenőidő: Az előző pihenőidő végét követő 24 órás időszakon belül új napi pihenőidőt kell tartani. Ez lehet rendszeres vagy csökkentett napi pihenőidő.2. Heti pihenőidő: Két egymást követő fix héten belül a járművezetőnek legalább két rendszeres heti pihenőidőt (legalább 45 óra) vagy egy rendszeres heti pihenőidőt (legalább 45 óra) és egy csökkentett heti pihenőidőt (legalább 24 óra) kell tartania.3. 12 napos ",
+      "rating": 4,
+      "feedback_text": "",
+      "dimensions": {
+        "helpful": false,
+        "accurate": false,
+        "complete": true
+      }
+    }
+  ]
+}

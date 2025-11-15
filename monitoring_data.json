@@ -1,0 +1,441 @@
+{
+  "queries": [
+    {
+      "timestamp": "2025-10-29T11:24:44.635493",
+      "session_id": "session_1761733437796_ow0igy2al",
+      "question": "Mennyi a maximális napi vezetési idő?",
+      "answer": "A maximális napi vezetési idő 10 óra.",
+      "metrics": {
+        "retrieval_time": 0.420553,
+        "first_token_time": 2.563165,
+        "total_time": 3.026589,
+        "num_chunks": 2
+      },
+      "tokens": {
+        "input": 7,
+        "output": 9,
+        "total": 16
+      },
+      "cost": {
+        "input": 7.800000000000001e-05,
+        "output": 0.000273,
+        "embedding": 0.0001,
+        "total": 0.000451
+      }
+    },
+    {
+      "timestamp": "2025-10-29T11:27:57.828960",
+      "session_id": "session_1761733437796_ow0igy2al",
+      "question": "Mennyi a maximális napi vezetési idő?",
+      "answer": "A kontextus alapján a maximális napi vezetési idő 10 óra.",
+      "metrics": {
+        "retrieval_time": 0.392967,
+        "first_token_time": 0.974812,
+        "total_time": 1.186479,
+        "num_chunks": 2
+      },
+      "tokens": {
+        "input": 7,
+        "output": 13,
+        "total": 20
+      },
+      "cost": {
+        "input": 7.800000000000001e-05,
+        "output": 0.00039,
+        "embedding": 0.0001,
+        "total": 0.000568
+      }
+    },
+    {
+      "timestamp": "2025-10-29T11:53:37.910907",
+      "session_id": "session_1761735197679_10rdro654",
+      "question": "Milyen gyakran kell pihenőt tartani?",
+      "answer": "A megadott kontextus alapján a pihenőidők tartására vonatkozó szabályok az 561/2006/EK rendelet szerint a következők:\n\n1. **Napi pihenőidő**: Az előző pihenőidő végét követő 24 órás időszakon belül új napi pihenőidőt kell tartani. A napi pihenőidő lehet rendszeres vagy csökkentett, és a megfelelő pihenőidőnek törvényes minimális időtartama van, amelyet az előző pihenőidő végét követő 24 órán belül teljesíteni kell.\n\n2. **Heti pihenőidő**: Két egymást követő héten belül a járművezetőnek legalább két rendszeres heti pihenőidőt (legalább 45 óra) vagy egy rendszeres heti pihenőidőt és egy csökkentett heti pihenőidőt (legalább 24 óra) kell tartania. A csökkentett heti pihenőidőt a csökkentés hetét követő 3. hét vége előtt kompenzálni kell.\n\n3. **4 hetes szabály**: Négy héten belül a járművezetőnek legalább 4 heti pihenőidővel kell rendelkeznie, ebből legalább 2 rendszeres heti pihenőidőnek kell lennie.\n\nEzek a szabályok biztosítják, hogy a járművezetők rendszeresen pihenjenek, és ne lépjék túl a megengedett vezetési időket.",
+      "metrics": {
+        "retrieval_time": 0.55697,
+        "first_token_time": 1.225242,
+        "total_time": 15.206694,
+        "num_chunks": 5
+      },
+      "tokens": {
+        "input": 6,
+        "output": 188,
+        "total": 195
+      },
+      "cost": {
+        "input": 6.5e-05,
+        "output": 0.0056549999999999994,
+        "embedding": 0.0001,
+        "total": 0.00582
+      }
+    },
+    {
+      "timestamp": "2025-10-29T11:53:48.622647",
+      "session_id": "session_1761735197679_10rdro654",
+      "question": "Mennyi a maximális napi vezetési idő?",
+      "answer": "A megadott kontextus alapján a maximális napi vezetési idő általában 9 óra. Azonban a hét folyamán legfeljebb kétszer ez az időtartam 10 órára hosszabbítható meg.",
+      "metrics": {
+        "retrieval_time": 0.557155,
+        "first_token_time": 1.243373,
+        "total_time": 3.208621,
+        "num_chunks": 5
+      },
+      "tokens": {
+        "input": 7,
+        "output": 32,
+        "total": 40
+      },
+      "cost": {
+        "input": 7.800000000000001e-05,
+        "output": 0.000975,
+        "embedding": 0.0001,
+        "total": 0.001153
+      }
+    },
+    {
+      "timestamp": "2025-10-29T11:54:21.110813",
+      "session_id": "session_1761735197679_10rdro654",
+      "question": "Mik a heti vezetési időre vonatkozó szabályok?",
+      "answer": "A megadott kontextus alapján a heti vezetési időre vonatkozó szabályok a következők:\n\n- Egy héten belül, amely hétfő 00:00 órától vasárnap 24:00 óráig tart, a járművezető maximálisan 56 órát vezethet. Ha ezt az időt elérte, a járművezető nem vezethet tovább azon a héten.\n\n- A kéthetes időszakra vonatkozóan a vezetési idő nem haladhatja meg a 90 órát. \n\nEzek a szabályok biztosítják, hogy a járművezetők ne vezessenek túl sokat egy adott időszakban, ezzel csökkentve a fáradtság és a balesetek kockázatát.",
+      "metrics": {
+        "retrieval_time": 0.377724,
+        "first_token_time": 1.900144,
+        "total_time": 5.835304,
+        "num_chunks": 5
+      },
+      "tokens": {
+        "input": 9,
+        "output": 102,
+        "total": 111
+      },
+      "cost": {
+        "input": 9.1e-05,
+        "output": 0.003081,
+        "embedding": 0.0001,
+        "total": 0.0032719999999999997
+      }
+    },
+    {
+      "timestamp": "2025-10-29T11:56:39.414109",
+      "session_id": "eval_session_1_1761735395",
+      "question": "Mennyi a maximális napi vezetési idő?",
+      "answer": "A maximális napi vezetési idő 9 óra. Azonban a hét folyamán legfeljebb kétszer ez az idő 10 órára meghosszabbítható.",
+      "metrics": {
+        "retrieval_time": 0.395835,
+        "first_token_time": 1.074457,
+        "total_time": 1.836619,
+        "num_chunks": 5
+      },
+      "tokens": {
+        "input": 7,
+        "output": 24,
+        "total": 32
+      },
+      "cost": {
+        "input": 7.800000000000001e-05,
+        "output": 0.000741,
+        "embedding": 0.0001,
+        "total": 0.0009190000000000001
+      }
+    },
+    {
+      "timestamp": "2025-10-29T11:56:43.223634",
+      "session_id": "eval_session_2_1761735399",
+      "question": "Mennyi a maximális napi vezetési idő?",
+      "answer": "A maximális napi vezetési idő 9 óra. Azonban a hét folyamán legfeljebb kétszer ez az idő 10 órára hosszabbítható meg.",
+      "metrics": {
+        "retrieval_time": 0.253077,
+        "first_token_time": 0.734794,
+        "total_time": 1.729699,
+        "num_chunks": 5
+      },
+      "tokens": {
+        "input": 7,
+        "output": 26,
+        "total": 33
+      },
+      "cost": {
+        "input": 7.800000000000001e-05,
+        "output": 0.00078,
+        "embedding": 0.0001,
+        "total": 0.0009580000000000001
+      }
+    },
+    {
+      "timestamp": "2025-10-29T11:56:58.412826",
+      "session_id": "eval_session_2_1761735399",
+      "question": "Mi a helyzet a pihenőidővel?",
+      "answer": "A megadott kontextus alapján a pihenőidőkkel kapcsolatos szabályok a következők:\n\n1. **Rendszeres napi pihenőidő**: Ez legalább 11 órás időszak, amely megszakítás nélkül kell, hogy legyen. Alternatívaként két időszakból is állhat, ahol az első legalább 3 órás, a második pedig legalább 9 órás megszakítás nélküli időszak.\n\n2. **Csökkentett napi pihenőidő**: Ez legalább 9 órás, de kevesebb, mint 11 órás pihenőidő.\n\n3. **Rendszeres heti pihenőidő**: Ez bármely, legalább 45 órás pihenőidő.\n\n4. **Csökkentett heti pihenőidő**: Ez 45 óránál rövidebb, de legalább 24 egymást követő órára rövidíthető pihenőidő.\n\nA kontextusban említett szabályok szerint a csökkentett heti pihenőidőt kompenzálni kell, és a kompenzációt egy másik, legalább kilenc órás pihenőidőhöz kell kapcsolni. A rendszeres heti pihenőidőket és minden 45 órát meghaladó heti pihenőidőt nem lehet járművön igénybe venni, hanem megfelelő szálláson kell eltölteni, amelynek költségeit a munkáltató fedezi.",
+      "metrics": {
+        "retrieval_time": 0.31165,
+        "first_token_time": 2.393785,
+        "total_time": 10.783475,
+        "num_chunks": 5
+      },
+      "tokens": {
+        "input": 6,
+        "output": 172,
+        "total": 179
+      },
+      "cost": {
+        "input": 6.5e-05,
+        "output": 0.005187,
+        "embedding": 0.0001,
+        "total": 0.005352
+      }
+    },
+    {
+      "timestamp": "2025-10-29T11:57:28.242371",
+      "session_id": "eval_session_3_1761735418",
+      "question": "Elmagyarázod részletesen a napi vezetési és pihenési idők szabályozását, beleértve a kivételeket is?",
+      "answer": "A napi vezetési és pihenési idők szabályozása a következőképpen alakul a megadott kontextus alapján:\n\n1. **Rendszeres napi pihenőidő**: Ez legalább 11 óra folyamatos pihenőidőt jelent. Alternatív megoldásként a rendszeres napi pihenőidő két időszakból is állhat: az első időszaknak legalább 3 órás megszakítás nélküli időszaknak, a másodiknak pedig legalább 9 órás megszakítás nélküli időszaknak kell lennie.\n\n2. **Csökkentett napi pihenőidő**: Ez legalább 9 óra, de kevesebb mint 11 óra pihenőidőt jelent.\n\n3. **Megszakított napi pihenőidő**: Például kompra való fel- és leszállás esetén a rendszeres napi pihenőidő megszakítható, de a pihenőidő összegének legalább 11 órának kell lennie, és a megszakítások összege nem haladhatja meg az egy órát. Az ilyen megszakítás alatt végzett vezetés nem számítható be a megszakított napi pihenőidő előtti és utáni napi vezetési időszakba, de beleszámít a heti és kétheti vezetési korlátokba.\n\n4. **Többszemélyes utazás**: Ha többszemélyes járművezetés történik, a járművezetőknek legalább 11 óra rendszeres napi pihenőidőt kell tartaniuk, és a megszakítások nem megengedettek, ha a napi pihenőidő 9 órás.\n\n5. **Eltérések**: A járművön legalább két járművezetőnek kell lennie, hogy az eltérések alkalmazhatók legyenek, kivéve az első összesített órát, amikor az egyik járművezető egyedül vezethet. A pihenőidő nem vehető igénybe mozgó járműben.\n\nA napi pihenőidő szabályozása tehát szigorúan meghatározott, de bizonyos körülmények között eltérések megengedettek, például kompra való fel- és leszállás esetén vagy többszemélyes utazás során.",
+      "metrics": {
+        "retrieval_time": 0.516518,
+        "first_token_time": 1.722469,
+        "total_time": 27.776724,
+        "num_chunks": 5
+      },
+      "tokens": {
+        "input": 16,
+        "output": 280,
+        "total": 297
+      },
+      "cost": {
+        "input": 0.00016900000000000002,
+        "output": 0.008424,
+        "embedding": 0.0001,
+        "total": 0.008693
+      }
+    },
+    {
+      "timestamp": "2025-10-29T11:57:41.370455",
+      "session_id": "eval_session_6_1761735453",
+      "question": "Milyen időtartamú szüneteket kell tartani?",
+      "answer": "A járművezetőnek 4,5 óra vezetési idő után legalább 45 perc szünetet kell tartania. Ezt a szünetet vagy egyetlen 45 perces szünetként, vagy két részletben lehet tartani: először egy legalább 15 perces, majd egy további legalább 30 perces szünetként. Ha a szüneteket nem a megadott módon tartják, az szabálysértésnek minősül. Fontos, hogy a szünetek szünetként történő rögzítése kifejezetten előírt, és ezt az ágy szimbólummal kell megtenni. Ha a járművezető a szünet vége előtt, azaz 45 perc előtt megkezdi a vezetést vagy más munkát végez, akkor az nem minősül szünetnek.",
+      "metrics": {
+        "retrieval_time": 0.343707,
+        "first_token_time": 1.081197,
+        "total_time": 6.214103,
+        "num_chunks": 5
+      },
+      "tokens": {
+        "input": 6,
+        "output": 114,
+        "total": 120
+      },
+      "cost": {
+        "input": 6.5e-05,
+        "output": 0.0034319999999999997,
+        "embedding": 0.0001,
+        "total": 0.0035969999999999995
+      }
+    },
+    {
+      "timestamp": "2025-10-29T11:58:01.892300",
+      "session_id": "eval_session_7_1761735461",
+      "question": "Sorold fel az összes időtartamot a szabályozásban!",
+      "answer": "A megadott kontextus alapján az alábbi időtartamok szerepelnek a szabályozásban:\n\n1. **24 órás pihenőidő** - Eltérő jelzés hiányában ez a pihenőidő alapértelmezett hossza.\n2. **16 órás pihenőidő** - Példaként említve, hogy rövidebb pihenőidőt is lehet tartani, de ezt külön jelezni kell.\n3. **48 óra heti pihenőidő** - Rendszeres heti pihenőidőként említve.\n4. **Csökkentett heti pihenőidő** - Például 24 vagy 27 órás pihenőidőként említve.\n5. **30 perces megszakítás nélküli szünet** - Ezt a szünetet a vezetési időkorlátok túllépése előtt kell tartani.\n6. **4 hetes szabály** - 4 héten belül 4 heti pihenőidő, ebből legalább 2 rendszeres.\n7. **2 hetes szabály** - Két egymást követő héten belül a heti pihenőidők szabályozása.\n8. **4,5 órás vezetési időblokk** - A vezetési időblokkra vonatkozó tűréshatár alkalmazása során említve.\n9. **15 perces tűréshatár** - A 4,5 órás vezetési időblokkra vonatkozó maximális tűréshatár.\n\nEzek az időtartamok különböző szabályok és példák kapcsán kerültek említésre a kontextusban.",
+      "metrics": {
+        "retrieval_time": 0.350345,
+        "first_token_time": 1.057578,
+        "total_time": 18.47595,
+        "num_chunks": 5
+      },
+      "tokens": {
+        "input": 9,
+        "output": 192,
+        "total": 201
+      },
+      "cost": {
+        "input": 9.1e-05,
+        "output": 0.005772,
+        "embedding": 0.0001,
+        "total": 0.005963
+      }
+    },
+    {
+      "timestamp": "2025-10-29T11:58:07.142315",
+      "session_id": "eval_session_8_1761735481",
+      "question": "Milyen dokumentumok szükségesek?",
+      "answer": "A kontextus alapján a következő dokumentumok lehetnek szükségesek a járművezetők munkaidejének és pihenőidejének ellenőrzéséhez:\n\n1. Útlevél igazolvány\n2. Vezetői engedély\n3. Tachográf adatai\n4. Járművezetői kártya\n5. Nyomtatványok\n6. Közösségi engedély\n7. Jármű műszaki dokumentáció\n8. Járművezetői képzési igazolás\n9. Biztosítási dokumentumok\n10. Vezetői engedély, ha a járművezető nem EU-tag\n11. Igazolás a korábbi jogsértés megszüntetéséről\n12. CMR (nemzetközi fuvarlevél)\n13. Utasok fuvarlevele\n14. Veszélyes rakományhoz kapcsolódó összes papírmunka\n\nEzek a dokumentumok hasznosak lehetnek a jogsértések elemzésében és felderítésében, valamint a rendszeres heti pihenőidő ellenőrzésében.",
+      "metrics": {
+        "retrieval_time": 0.430716,
+        "first_token_time": 0.924853,
+        "total_time": 3.165147,
+        "num_chunks": 3
+      },
+      "tokens": {
+        "input": 3,
+        "output": 110,
+        "total": 114
+      },
+      "cost": {
+        "input": 3.9000000000000006e-05,
+        "output": 0.003315,
+        "embedding": 0.0001,
+        "total": 0.0034539999999999996
+      }
+    },
+    {
+      "timestamp": "2025-10-29T11:58:16.611675",
+      "session_id": "eval_session_9_1761735487",
+      "question": "Írd le részletesen a TRACE II projekt tartalmát és célját!",
+      "answer": "A TRACE II projekt célja a vezetési és pihenési időkre vonatkozó jogszabályok harmonizált végrehajtási iránymutatásainak felülvizsgálata és frissítése volt, amelyet az Európai Bizottság finanszírozott. A projektet a Közúti Közúti Közlekedési Végrehajtó Szervezetek Szövetsége (CORTE) készítette el, együttműködve a Nemzetközi Közúti Közlekedési Szakszervezettel (IRU), az Európai Közlekedési Dolgozók Szövetségével (ETF) és a Squaris Consultants-szal. Támogatást kaptak más közúti közlekedésrendészeti szervezetektől is, mint például a ROADPOL és az Euro Control Route (ECR).\n\nA projekt keretében egy szakértőkből álló munkacsoportot hoztak létre, amely rendszeresen megosztotta tanácskozásait a közúti fuvarozói közösséggel, beleértve a CORTE, IRU és ETF tagjait, valamint az Európai Bizottságot és annak szakértői csoportjait. A cél az volt, hogy széles körű visszajelzéseket gyűjtsenek, és konszenzust teremtsenek a közúti közlekedésre vonatkozó jogszabályok végrehajtásának harmonizált megközelítésével kapcsolatban. A beérkezett visszajelzéseket figyelembe vették, és ahol lehetett, beépítették a dokumentumba.\n\nA TRACE II projekt tartalmazza az 561/2006/EK rendelet végrehajtási útmutatóját, amely a vezetési és pihenőidőkre vonatkozik, valamint vizsgálja az EU és az Egyesült Királyság közötti kereskedelmi és együttműködési megállapodás, az AETR, és a közelmúltbeli bírósági ügyek kölcsönhatásait.",
+      "metrics": {
+        "retrieval_time": 0.412923,
+        "first_token_time": 1.506759,
+        "total_time": 7.414512,
+        "num_chunks": 3
+      },
+      "tokens": {
+        "input": 13,
+        "output": 222,
+        "total": 235
+      },
+      "cost": {
+        "input": 0.00013,
+        "output": 0.006669,
+        "embedding": 0.0001,
+        "total": 0.006899
+      }
+    },
+    {
+      "timestamp": "2025-10-29T11:58:22.322018",
+      "session_id": "eval_session_10_1761735496",
+      "question": "Mi a különbség a pihenő és a szünet között?",
+      "answer": "A megadott kontextus alapján a pihenő és a szünet közötti különbség nem részletezett közvetlenül. A dokumentum elsősorban a pihenőidőkre vonatkozó szabályokat tárgyalja, mint például a rendszeres napi pihenőidő, a heti pihenőidő és ezek megszakításának feltételei. A szünetekre vonatkozó információk nem szerepelnek közvetlenül a kontextusban. Ha további részletekre van szükséged a szünetekről, akkor más forrásokat vagy a teljes dokumentumot kellene átnézni.",
+      "metrics": {
+        "retrieval_time": 0.393229,
+        "first_token_time": 1.214909,
+        "total_time": 3.624152,
+        "num_chunks": 5
+      },
+      "tokens": {
+        "input": 11,
+        "output": 78,
+        "total": 89
+      },
+      "cost": {
+        "input": 0.00011700000000000001,
+        "output": 0.00234,
+        "embedding": 0.0001,
+        "total": 0.002557
+      }
+    },
+    {
+      "timestamp": "2025-11-06T07:28:02.544235",
+      "session_id": "session_1762410471246_omusexiyf",
+      "question": "Mennyi a maximális napi vezetési idő?",
+      "answer": "A maximális napi vezetési idő 9 óra. A napi vezetési idő azonban a hét folyamán legfeljebb kétszer legfeljebb 10 órára hosszabbítható meg.",
+      "metrics": {
+        "retrieval_time": 0.654053,
+        "first_token_time": 1.567433,
+        "total_time": 2.685265,
+        "num_chunks": 5
+      },
+      "tokens": {
+        "input": 7,
+        "output": 28,
+        "total": 36
+      },
+      "cost": {
+        "input": 7.800000000000001e-05,
+        "output": 0.0008579999999999999,
+        "embedding": 0.0001,
+        "total": 0.001036
+      }
+    },
+    {
+      "timestamp": "2025-11-06T07:33:57.184130",
+      "session_id": "session_1762410823194_sa7qtieqw",
+      "question": "Mik a heti vezetési időre vonatkozó szabályok?",
+      "answer": "A heti vezetési időre vonatkozó szabályok a következőképpen alakulnak a megadott kontextus alapján:\n\n1. A heti vezetési idő nem haladhatja meg az 56 órát.\n2. A heti vezetési idő nem vezethet a 2002/15/EK irányelvben meghatározott maximális heti munkaidő túllépéséhez.\n3. Az összeadódott összes vezetési idő bármely egymást követő két hét alatt nem lehet több 90 óránál.\n\nEzek a szabályok biztosítják, hogy a járművezetők ne dolgozzanak túl sokat egy héten belül, és hogy a vezetési idő megfelelően legyen elosztva a pihenőidőkkel.",
+      "metrics": {
+        "retrieval_time": 0.388482,
+        "first_token_time": 0.996702,
+        "total_time": 5.320682,
+        "num_chunks": 5
+      },
+      "tokens": {
+        "input": 9,
+        "output": 104,
+        "total": 113
+      },
+      "cost": {
+        "input": 9.1e-05,
+        "output": 0.00312,
+        "embedding": 0.0001,
+        "total": 0.0033109999999999997
+      }
+    },
+    {
+      "timestamp": "2025-11-06T08:08:35.190814",
+      "session_id": "session_1762412904909_qskyfk2q4",
+      "question": "Mennyi a maximális napi vezetési idő?",
+      "answer": "A maximális napi vezetési idő 9 óra. Azonban a napi vezetési időt hetente legfeljebb két alkalommal meg lehet hosszabbítani legfeljebb 10 órára.",
+      "metrics": {
+        "retrieval_time": 0.595977,
+        "first_token_time": 3.763031,
+        "total_time": 4.888474,
+        "num_chunks": 5
+      },
+      "tokens": {
+        "input": 7,
+        "output": 28,
+        "total": 36
+      },
+      "cost": {
+        "input": 7.800000000000001e-05,
+        "output": 0.0008579999999999999,
+        "embedding": 0.0001,
+        "total": 0.001036
+      }
+    },
+    {
+      "timestamp": "2025-11-06T08:08:58.746548",
+      "session_id": "session_1762412904909_qskyfk2q4",
+      "question": "Mik a heti vezetési időre vonatkozó szabályok?",
+      "answer": "A heti vezetési időre vonatkozó szabályok szerint a járművezető nem vezethet tovább, ha a héten (hétfő 00:00 és vasárnap 24:00 óra közötti időszakban) az 56 órás vezetési időt elérte. Ez azt jelenti, hogy a heti vezetési idő maximum 56 óra lehet. A kéthetes vezetési időre is hasonló megközelítés érvényes, amelyet a dokumentum nem részletez, de általában 90 órában maximalizálják a kéthetes időszakra vonatkozóan.",
+      "metrics": {
+        "retrieval_time": 0.578141,
+        "first_token_time": 1.070214,
+        "total_time": 3.117992,
+        "num_chunks": 5
+      },
+      "tokens": {
+        "input": 9,
+        "output": 81,
+        "total": 91
+      },
+      "cost": {
+        "input": 9.1e-05,
+        "output": 0.002457,
+        "embedding": 0.0001,
+        "total": 0.0026479999999999997
+      }
+    },
+    {
+      "timestamp": "2025-11-06T08:09:52.426191",
+      "session_id": "session_1762412977530_nygosgluu",
+      "question": "Milyen gyakran kell pihenőt tartani?",
+      "answer": "A kontextus alapján a járművezetőknek a következő pihenőidőket kell tartaniuk:\n\n1. **Napi pihenőidő:** Az előző pihenőidő végét követő 24 órás időszakon belül új napi pihenőidőt kell tartani. Ez lehet rendszeres vagy csökkentett napi pihenőidő.\n\n2. **Heti pihenőidő:** Két egymást követő fix héten belül a járművezetőnek legalább két rendszeres heti pihenőidőt (legalább 45 óra) vagy egy rendszeres heti pihenőidőt (legalább 45 óra) és egy csökkentett heti pihenőidőt (legalább 24 óra) kell tartania.\n\n3. **12 napos szabály:** Nemzetközi személyszállítást végző járművezetők egyszeri alkalmi utakon a heti pihenőidejüket a tizenkettedik nap végéig meghosszabbíthatják, feltéve, hogy az utazás megkezdése előtt 45 órás rendes pihenőidőt tartanak.\n\nA pihenőidők betartásának részleteit és a kompenzációs szabályokat a dokumentum további részei tartalmazzák.",
+      "metrics": {
+        "retrieval_time": 0.367413,
+        "first_token_time": 0.855608,
+        "total_time": 9.466415,
+        "num_chunks": 5
+      },
+      "tokens": {
+        "input": 6,
+        "output": 148,
+        "total": 154
+      },
+      "cost": {
+        "input": 6.5e-05,
+        "output": 0.004446,
+        "embedding": 0.0001,
+        "total": 0.0046110000000000005
+      }
+    }
+  ]
+}

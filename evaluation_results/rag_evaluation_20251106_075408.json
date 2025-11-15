@@ -1,0 +1,293 @@
+{
+  "timestamp": "2025-11-06T07:54:08.810060",
+  "test_type": "RAG_LEVEL",
+  "summary": {
+    "total_tests": 20,
+    "successful_retrievals": 20,
+    "success_rate": 1.0,
+    "avg_precision": 0.5541666666666666,
+    "avg_recall": 0.5541666666666666,
+    "avg_mrr": 0.75,
+    "f1_score": 0.5541666666666666
+  },
+  "results": [
+    {
+      "query": "Mennyi a maximális napi vezetési idő?",
+      "num_retrieved": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "avg_score": 0.6956181520237247,
+      "top_scores": [
+        0.684779102063154,
+        0.7363471646495646,
+        0.7030814585139482
+      ],
+      "success": true
+    },
+    {
+      "query": "Milyen gyakran kell pihenőt tartani vezetés közben?",
+      "num_retrieved": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "avg_score": 0.6698124315293269,
+      "top_scores": [
+        0.6818691963952438,
+        0.669288267472032,
+        0.6485034490578487
+      ],
+      "success": true
+    },
+    {
+      "query": "Mi a heti vezetési idő felső határa?",
+      "num_retrieved": 5,
+      "precision": 0.5,
+      "recall": 0.5,
+      "mrr": 1.0,
+      "avg_score": 0.6011154099722631,
+      "top_scores": [
+        0.6114062482988082,
+        0.5971030170810638,
+        0.6124141130989572
+      ],
+      "success": true
+    },
+    {
+      "query": "Mennyi a minimális napi pihenőidő?",
+      "num_retrieved": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "avg_score": 0.5990595015183959,
+      "top_scores": [
+        0.6589917326762955,
+        0.573188572521733,
+        0.5752596369016341
+      ],
+      "success": true
+    },
+    {
+      "query": "Mi a kétheti vezetési idő maximuma?",
+      "num_retrieved": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "avg_score": 0.6960182607903957,
+      "top_scores": [
+        0.7261014636487294,
+        0.6869529832883672,
+        0.7045245720011419
+      ],
+      "success": true
+    },
+    {
+      "query": "Hogyan kell megosztani a pihenőidőt?",
+      "num_retrieved": 5,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mrr": 0.0,
+      "avg_score": 0.5959207764754222,
+      "top_scores": [
+        0.6288451030575186,
+        0.596129754641687,
+        0.5761153071637657
+      ],
+      "success": true
+    },
+    {
+      "query": "Mikor lehet kiterjeszteni a napi vezetési időt?",
+      "num_retrieved": 5,
+      "precision": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "mrr": 0.25,
+      "avg_score": 0.6867559752377765,
+      "top_scores": [
+        0.6747792604307108,
+        0.6688879293002582,
+        0.695717425191
+      ],
+      "success": true
+    },
+    {
+      "query": "Mi a különbség a pihenő és a szünet között?",
+      "num_retrieved": 5,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "avg_score": 0.5845029976972314,
+      "top_scores": [
+        0.5839374993622904,
+        0.5895731349411096,
+        0.5693043867161773
+      ],
+      "success": true
+    },
+    {
+      "query": "Milyen szabályok vonatkoznak a heti pihenőre?",
+      "num_retrieved": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 1.0,
+      "avg_score": 0.70213857806528,
+      "top_scores": [
+        0.7301096763416922,
+        0.7160756688107939,
+        0.671873065179218
+      ],
+      "success": true
+    },
+    {
+      "query": "Lehet-e rövidíteni a napi pihenőidőt?",
+      "num_retrieved": 5,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "mrr": 0.25,
+      "avg_score": 0.6398799796671791,
+      "top_scores": [
+        0.6280056626990502,
+        0.6576969855119588,
+        0.6580884422990974
+      ],
+      "success": true
+    },
+    {
+      "query": "Milyen szankciókat alkalmaznak a szabályok megszegése esetén?",
+      "num_retrieved": 5,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "avg_score": 0.6304510715159001,
+      "top_scores": [
+        0.6603169427704931,
+        0.6808035664107738,
+        0.639818454928933
+      ],
+      "success": true
+    },
+    {
+      "query": "Ki felelős a vezetési idők nyilvántartásáért?",
+      "num_retrieved": 5,
+      "precision": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "mrr": 1.0,
+      "avg_score": 0.6561032517806082,
+      "top_scores": [
+        0.6464609557310027,
+        0.6576453393614758,
+        0.6595787478150752
+      ],
+      "success": true
+    },
+    {
+      "query": "Milyen kivételek vannak a vezetési idő szabályokból?",
+      "num_retrieved": 5,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "avg_score": 0.7248920481452048,
+      "top_scores": [
+        0.7241113724454107,
+        0.7346088401742923,
+        0.7322042586008968
+      ],
+      "success": true
+    },
+    {
+      "query": "Hogyan kell rögzíteni a vezetési időt?",
+      "num_retrieved": 5,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "avg_score": 0.7074277567767835,
+      "top_scores": [
+        0.7455421740145592,
+        0.7280275341381395,
+        0.707425295930175
+      ],
+      "success": true
+    },
+    {
+      "query": "Mik a szabályok a többvezetős járművekre?",
+      "num_retrieved": 5,
+      "precision": 0.3333333333333333,
+      "recall": 0.3333333333333333,
+      "mrr": 1.0,
+      "avg_score": 0.6288732922415292,
+      "top_scores": [
+        0.6184703527984408,
+        0.6169050982959227,
+        0.6430338284576843
+      ],
+      "success": true
+    },
+    {
+      "query": "Mi számít megszakított vezetési időnek?",
+      "num_retrieved": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mrr": 0.5,
+      "avg_score": 0.6560810367421019,
+      "top_scores": [
+        0.64925793592539,
+        0.6795545341668194,
+        0.6637064222073417
+      ],
+      "success": true
+    },
+    {
+      "query": "Milyen dokumentumokat kell a vezetőnek magánál tartania?",
+      "num_retrieved": 5,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "avg_score": 0.5701830550327471,
+      "top_scores": [
+        0.6283565154479129,
+        0.5692530913075182,
+        0.5634473428369802
+      ],
+      "success": true
+    },
+    {
+      "query": "Hogyan történik az ellenőrzés?",
+      "num_retrieved": 5,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "avg_score": 0.5616659323811591,
+      "top_scores": [
+        0.5720741729127974,
+        0.5811579507637323,
+        0.5690407751209372
+      ],
+      "success": true
+    },
+    {
+      "query": "Mikor lehet kompenzálni a csökkentett pihenőidőt?",
+      "num_retrieved": 5,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "mrr": 1.0,
+      "avg_score": 0.6898642761813786,
+      "top_scores": [
+        0.6980645566164206,
+        0.6911491082852668,
+        0.6613085505564473
+      ],
+      "success": true
+    },
+    {
+      "query": "Mi a TRACE II projekt célja?",
+      "num_retrieved": 1,
+      "precision": 0.25,
+      "recall": 0.25,
+      "mrr": 1.0,
+      "avg_score": 0.6317798824846174,
+      "top_scores": [
+        0.6317798824846174
+      ],
+      "success": true
+    }
+  ]
+}
