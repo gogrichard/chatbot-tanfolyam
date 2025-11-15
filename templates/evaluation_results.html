@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Értékelési Eredmények</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .eval-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .eval-header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .eval-header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .eval-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .eval-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .metric-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .metric-label {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 5px;
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .metric-value.success {
+            color: #27ae60;
+        }
+
+        .metric-value.warning {
+            color: #f39c12;
+        }
+
+        .metric-value.error {
+            color: #e74c3c;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .status-success {
+            background: #d5f4e6;
+            color: #27ae60;
+        }
+
+        .status-error {
+            background: #fadbd8;
+            color: #e74c3c;
+        }
+
+        .status-skipped {
+            background: #fef5e7;
+            color: #f39c12;
+        }
+
+        .loading-container {
+            text-align: center;
+            padding: 60px;
+        }
+
+        .loading-spinner {
+            font-size: 48px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: #fadbd8;
+            color: #e74c3c;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .test-results {
+            margin-top: 20px;
+        }
+
+        .test-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #95a5a6;
+        }
+
+        .test-item.success {
+            border-left-color: #27ae60;
+        }
+
+        .test-item.failed {
+            border-left-color: #e74c3c;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 24px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .back-button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .test-case {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .test-case.success {
+            border-left-color: #27ae60;
+        }
+
+        .test-case.failed {
+            border-left-color: #e74c3c;
+        }
+
+        .test-case-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .test-case-number {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 14px;
+        }
+
+        .test-case-question {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 10px 0;
+        }
+
+        .test-case-answer {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #34495e;
+            border-left: 3px solid #667eea;
+        }
+
+        .test-case-metrics {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .test-metric {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .test-metric-label {
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        .test-metric-value {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .test-metric-value.high {
+            color: #27ae60;
+        }
+
+        .test-metric-value.medium {
+            color: #f39c12;
+        }
+
+        .test-metric-value.low {
+            color: #e74c3c;
+        }
+
+        .expected-elements {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f1f8ff;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .element-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            margin: 3px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .element-found {
+            background: #d5f4e6;
+            color: #27ae60;
+        }
+
+        .element-missing {
+            background: #fadbd8;
+            color: #e74c3c;
+        }
+
+        .hallucination-warning {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 6px;
+            padding: 10px 15px;
+            margin-top: 10px;
+            color: #856404;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toggle-details {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .toggle-details:hover {
+            background: #5568d3;
+        }
+
+        .details-content {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="eval-container">
+        <div class="eval-header">
+            <h1>📊 Értékelési Eredmények</h1>
+            <p>Automatikus értékelés eredményei a feltöltött dokumentumra</p>
+            <div style="margin-top: 15px;">
+                <a href="/" class="back-button">← Vissza a chathez</a>
+            </div>
+        </div>
+
+        <div id="loadingContainer" class="eval-section">
+            <div class="loading-container">
+                <div class="loading-spinner">⏳</div>
+                <h3>Értékelés futtatása folyamatban...</h3>
+                <p>Ez pár percet igénybe vehet. Kérlek várj...</p>
+            </div>
+        </div>
+
+        <div id="resultsContainer" style="display: none;">
+            <!-- RAG Level Results -->
+            <div id="ragSection" class="eval-section">
+                <h2>🔍 RAG Szintű Értékelés</h2>
+                <div id="ragStatus"></div>
+                <div id="ragMetrics" class="metrics-grid"></div>
+                <div id="ragDetails"></div>
+            </div>
+
+            <!-- Prompt Level Results -->
+            <div id="promptSection" class="eval-section">
+                <h2>💬 Prompt Szintű Értékelés</h2>
+                <div id="promptStatus"></div>
+                <div id="promptMetrics" class="metrics-grid"></div>
+                <div id="promptDetails"></div>
+            </div>
+
+            <!-- Application Level Results -->
+            <div id="appSection" class="eval-section">
+                <h2>🚀 Alkalmazás Szintű Értékelés</h2>
+                <div id="appStatus"></div>
+                <div id="appMetrics" class="metrics-grid"></div>
+            </div>
+        </div>
+
+        <div id="errorContainer" style="display: none;" class="eval-section">
+            <div class="error-message">
+                <h3>❌ Hiba történt az értékelés során</h3>
+                <p id="errorMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Run evaluation on page load
+        window.addEventListener('DOMContentLoaded', async () => {
+            console.log('Starting evaluation...');
+
+            try {
+                const response = await fetch('/api/evaluate', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                console.log('Response status:', response.status);
+
+                const data = await response.json();
+                console.log('Response data:', data);
+
+                if (response.ok && data.status === 'success') {
+                    console.log('Evaluation successful, displaying results...');
+                    displayResults(data.results);
+                } else {
+                    console.error('Evaluation failed:', data.error);
+                    showError(data.error || 'Ismeretlen hiba történt');
+                }
+
+            } catch (error) {
+                console.error('Evaluation error:', error);
+                showError('Hiba: ' + error.message);
+            }
+        });
+
+        function displayResults(results) {
+            console.log('displayResults called with:', results);
+            document.getElementById('loadingContainer').style.display = 'none';
+            document.getElementById('resultsContainer').style.display = 'block';
+
+            // RAG Results
+            const ragEval = results.evaluations.rag;
+            console.log('RAG Eval:', ragEval);
+            if (ragEval.status === 'success') {
+                displayRAGResults(ragEval);
+            } else {
+                document.getElementById('ragStatus').innerHTML =
+                    `<span class="status-badge status-error">Sikertelen: ${ragEval.error}</span>`;
+            }
+
+            // Prompt Results
+            const promptEval = results.evaluations.prompt;
+            console.log('Prompt Eval:', promptEval);
+            if (promptEval.status === 'success') {
+                displayPromptResults(promptEval);
+            } else {
+                document.getElementById('promptStatus').innerHTML =
+                    `<span class="status-badge status-error">Sikertelen: ${promptEval.error}</span>`;
+            }
+
+            // Application Results
+            const appEval = results.evaluations.application;
+            if (appEval.status === 'success') {
+                displayAppResults(appEval);
+            } else if (appEval.status === 'skipped') {
+                document.getElementById('appStatus').innerHTML =
+                    `<span class="status-badge status-skipped">${appEval.message}</span>`;
+            } else {
+                document.getElementById('appStatus').innerHTML =
+                    `<span class="status-badge status-error">Sikertelen: ${appEval.error}</span>`;
+            }
+        }
+
+        function displayRAGResults(ragEval) {
+            const summary = ragEval.summary;
+
+            document.getElementById('ragStatus').innerHTML =
+                `<span class="status-badge status-success">✅ Sikeres</span>`;
+
+            const successRate = (summary.successful_retrievals / summary.total_tests * 100).toFixed(1);
+            const successClass = successRate >= 70 ? 'success' : successRate >= 50 ? 'warning' : 'error';
+
+            document.getElementById('ragMetrics').innerHTML = `
+                <div class="metric-box">
+                    <div class="metric-label">Sikeres visszakeresések</div>
+                    <div class="metric-value ${successClass}">${summary.successful_retrievals}/${summary.total_tests}</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">Precision</div>
+                    <div class="metric-value">${summary.avg_precision.toFixed(3)}</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">Recall</div>
+                    <div class="metric-value">${summary.avg_recall.toFixed(3)}</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">MRR</div>
+                    <div class="metric-value">${summary.avg_mrr.toFixed(3)}</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">F1 Score</div>
+                    <div class="metric-value">${summary.f1_score.toFixed(3)}</div>
+                </div>
+            `;
+
+            // Display detailed test cases
+            if (ragEval.results && ragEval.results.length > 0) {
+                let detailsHtml = '<div class="test-results"><h3 style="margin-bottom: 15px;">📝 Részletes Teszt Eredmények</h3>';
+
+                ragEval.results.forEach((result, idx) => {
+                    const testNum = idx + 1;
+                    const statusClass = result.success ? 'success' : 'failed';
+
+                    if (result.success) {
+                        const precisionClass = result.precision >= 0.8 ? 'high' : result.precision >= 0.5 ? 'medium' : 'low';
+                        const recallClass = result.recall >= 0.8 ? 'high' : result.recall >= 0.5 ? 'medium' : 'low';
+
+                        detailsHtml += `
+                            <div class="test-case ${statusClass}">
+                                <div class="test-case-header">
+                                    <span class="test-case-number">[${testNum}/${ragEval.results.length}]</span>
+                                </div>
+                                <div class="test-case-question">❓ ${result.query}</div>
+
+                                <div class="test-case-metrics">
+                                    <div class="test-metric">
+                                        <span class="test-metric-label">📄 Dokumentumok:</span>
+                                        <span class="test-metric-value">${result.num_retrieved}</span>
+                                    </div>
+                                    <div class="test-metric">
+                                        <span class="test-metric-label">📊 Precision:</span>
+                                        <span class="test-metric-value ${precisionClass}">${result.precision.toFixed(2)}</span>
+                                    </div>
+                                    <div class="test-metric">
+                                        <span class="test-metric-label">📊 Recall:</span>
+                                        <span class="test-metric-value ${recallClass}">${result.recall.toFixed(2)}</span>
+                                    </div>
+                                    <div class="test-metric">
+                                        <span class="test-metric-label">🎯 MRR:</span>
+                                        <span class="test-metric-value">${result.mrr.toFixed(2)}</span>
+                                    </div>
+                                    <div class="test-metric">
+                                        <span class="test-metric-label">⭐ Átlag relevancia:</span>
+                                        <span class="test-metric-value">${result.avg_score.toFixed(3)}</span>
+                                    </div>
+                                </div>
+
+                                ${result.top_scores && result.top_scores.length > 0 ? `
+                                    <div class="expected-elements">
+                                        <strong>🔝 Top 3 relevancia score:</strong>
+                                        ${result.top_scores.map((score, i) =>
+                                            `<span class="element-tag element-found">#${i + 1}: ${score.toFixed(3)}</span>`
+                                        ).join('')}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `;
+                    } else if (result.error) {
+                        detailsHtml += `
+                            <div class="test-case failed">
+                                <div class="test-case-header">
+                                    <span class="test-case-number">[${testNum}/${ragEval.results.length}]</span>
+                                </div>
+                                <div class="test-case-question">❓ ${result.query}</div>
+                                <div class="error-message">
+                                    ❌ Hiba: ${result.error}
+                                </div>
+                            </div>
+                        `;
+                    } else {
+                        detailsHtml += `
+                            <div class="test-case failed">
+                                <div class="test-case-header">
+                                    <span class="test-case-number">[${testNum}/${ragEval.results.length}]</span>
+                                </div>
+                                <div class="test-case-question">❓ ${result.query}</div>
+                                <div class="hallucination-warning" style="background: #fadbd8; border-color: #e74c3c; color: #c0392b;">
+                                    ❌ Nem találtam releváns dokumentumot a threshold felett
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+
+                detailsHtml += '</div>';
+                document.getElementById('ragDetails').innerHTML = detailsHtml;
+            }
+        }
+
+        function displayPromptResults(promptEval) {
+            const summary = promptEval.summary;
+
+            document.getElementById('promptStatus').innerHTML =
+                `<span class="status-badge status-success">✅ Sikeres</span>`;
+
+            const successRate = (summary.successful_tests / summary.total_tests * 100).toFixed(1);
+            const successClass = successRate >= 70 ? 'success' : successRate >= 50 ? 'warning' : 'error';
+
+            document.getElementById('promptMetrics').innerHTML = `
+                <div class="metric-box">
+                    <div class="metric-label">Sikeres tesztek</div>
+                    <div class="metric-value ${successClass}">${summary.successful_tests}/${summary.total_tests}</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">LLM Judge Score</div>
+                    <div class="metric-value">${summary.avg_score.toFixed(2)}/10</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">Elemfedettség</div>
+                    <div class="metric-value">${(summary.avg_coverage * 100).toFixed(1)}%</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">Hallucináció</div>
+                    <div class="metric-value ${summary.hallucination_rate > 0.2 ? 'error' : 'success'}">
+                        ${(summary.hallucination_rate * 100).toFixed(1)}%
+                    </div>
+                </div>
+            `;
+
+            // Display detailed test cases
+            if (promptEval.results && promptEval.results.length > 0) {
+                let detailsHtml = '<div class="test-results"><h3 style="margin-bottom: 15px;">📝 Részletes Teszt Eredmények</h3>';
+
+                promptEval.results.forEach((result, idx) => {
+                    const testNum = idx + 1;
+                    const statusClass = result.success ? 'success' : 'failed';
+
+                    if (result.success) {
+                        const coverage = result.element_check.coverage * 100;
+                        const score = result.judge_evaluation.score;
+                        const hasHallucination = result.judge_evaluation.contains_hallucination;
+
+                        const coverageClass = coverage >= 80 ? 'high' : coverage >= 50 ? 'medium' : 'low';
+                        const scoreClass = score >= 8 ? 'high' : score >= 6 ? 'medium' : 'low';
+
+                        detailsHtml += `
+                            <div class="test-case ${statusClass}">
+                                <div class="test-case-header">
+                                    <span class="test-case-number">[${testNum}/${promptEval.results.length}]</span>
+                                </div>
+                                <div class="test-case-question">❓ ${result.query}</div>
+
+                                <div class="test-case-answer">
+                                    <strong>💬 Válasz:</strong><br>
+                                    ${result.response}
+                                </div>
+
+                                <div class="test-case-metrics">
+                                    <div class="test-metric">
+                                        <span class="test-metric-label">📊 Lefedettség:</span>
+                                        <span class="test-metric-value ${coverageClass}">${coverage.toFixed(0)}%</span>
+                                    </div>
+                                    <div class="test-metric">
+                                        <span class="test-metric-label">🎯 LLM Judge Score:</span>
+                                        <span class="test-metric-value ${scoreClass}">${score}/10</span>
+                                    </div>
+                                </div>
+
+                                ${result.expected_elements && result.expected_elements.length > 0 ? `
+                                    <div class="expected-elements">
+                                        <strong>✓ Elvárt elemek:</strong><br>
+                                        ${result.element_check.found_elements.map(el =>
+                                            `<span class="element-tag element-found">✓ ${el}</span>`
+                                        ).join('')}
+                                        ${result.element_check.missing_elements.map(el =>
+                                            `<span class="element-tag element-missing">✗ ${el}</span>`
+                                        ).join('')}
+                                    </div>
+                                ` : ''}
+
+                                ${hasHallucination ? `
+                                    <div class="hallucination-warning">
+                                        ⚠️ <strong>Hallucináció észlelve!</strong> A válasz olyan információt tartalmaz, ami nincs a kontextusban.
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `;
+                    } else {
+                        detailsHtml += `
+                            <div class="test-case failed">
+                                <div class="test-case-header">
+                                    <span class="test-case-number">[${testNum}/${promptEval.results.length}]</span>
+                                </div>
+                                <div class="test-case-question">❓ ${result.query}</div>
+                                <div class="error-message">
+                                    ❌ Hiba: ${result.error}
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+
+                detailsHtml += '</div>';
+                document.getElementById('promptDetails').innerHTML = detailsHtml;
+            }
+        }
+
+        function displayAppResults(appEval) {
+            const summary = appEval.summary;
+
+            document.getElementById('appStatus').innerHTML =
+                `<span class="status-badge status-success">✅ Sikeres</span>`;
+
+            const successRate = (summary.successful_tests / summary.total_tests * 100).toFixed(1);
+            const successClass = successRate >= 70 ? 'success' : successRate >= 50 ? 'warning' : 'error';
+
+            document.getElementById('appMetrics').innerHTML = `
+                <div class="metric-box">
+                    <div class="metric-label">Sikeres tesztek</div>
+                    <div class="metric-value ${successClass}">${summary.successful_tests}/${summary.total_tests}</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">Átlag válaszidő</div>
+                    <div class="metric-value">${(summary.avg_latency * 1000).toFixed(0)}ms</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">Retrieval idő</div>
+                    <div class="metric-value">${(summary.avg_retrieval_time * 1000).toFixed(0)}ms</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">Generation idő</div>
+                    <div class="metric-value">${(summary.avg_generation_time * 1000).toFixed(0)}ms</div>
+                </div>
+            `;
+        }
+
+        function showError(message) {
+            document.getElementById('loadingContainer').style.display = 'none';
+            document.getElementById('errorContainer').style.display = 'block';
+            document.getElementById('errorMessage').textContent = message;
+        }
+    </script>
+</body>
+</html>

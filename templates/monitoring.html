@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitoring Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .monitoring-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .metric-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .metric-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        
+        .metric-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .metric-unit {
+            font-size: 16px;
+            color: #7f8c8d;
+            margin-left: 4px;
+        }
+        
+        .recent-queries {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .query-item {
+            padding: 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .query-item:last-child {
+            border-bottom: none;
+        }
+        
+        .query-time {
+            font-size: 12px;
+            color: #95a5a6;
+        }
+        
+        .query-text {
+            margin: 8px 0;
+            color: #2c3e50;
+        }
+        
+        .query-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="monitoring-container">
+        <header>
+            <h1>📊 Monitoring Dashboard</h1>
+            <button onclick="location.reload()" class="btn-secondary">🔄 Frissítés</button>
+        </header>
+
+        <div class="metrics-grid" id="metricsGrid">
+            <div class="metric-card">
+                <div class="metric-label">Összes lekérdezés</div>
+                <div class="metric-value" id="totalQueries">-</div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-label">Összes költség</div>
+                <div class="metric-value">
+                    $<span id="totalCost">-</span>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-label">Átlagos válaszidő</div>
+                <div class="metric-value">
+                    <span id="avgResponseTime">-</span>
+                    <span class="metric-unit">s</span>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-label">Első token idő</div>
+                <div class="metric-value">
+                    <span id="avgFirstToken">-</span>
+                    <span class="metric-unit">s</span>
+                </div>
+            </div>
+            
+            <div class="metric-card">
+                <div class="metric-label">Összes token</div>
+                <div class="metric-value" id="totalTokens">-</div>
+            </div>
+        </div>
+
+        <div class="recent-queries">
+            <h2>Legutóbbi lekérdezések</h2>
+            <div id="recentQueriesList"></div>
+        </div>
+    </div>
+
+    <script>
+        async function loadMetrics() {
+            try {
+                const response = await fetch('/api/metrics');
+                const data = await response.json();
+                
+                document.getElementById('totalQueries').textContent = data.total_queries;
+                document.getElementById('totalCost').textContent = data.total_cost.toFixed(4);
+                document.getElementById('avgResponseTime').textContent = data.avg_response_time.toFixed(2);
+                document.getElementById('avgFirstToken').textContent = data.avg_first_token_time.toFixed(2);
+                document.getElementById('totalTokens').textContent = data.total_tokens.toLocaleString();
+                
+                // Render recent queries
+                const queriesList = document.getElementById('recentQueriesList');
+                queriesList.innerHTML = '';
+                
+                if (data.recent_queries && data.recent_queries.length > 0) {
+                    data.recent_queries.forEach(query => {
+                        const queryItem = document.createElement('div');
+                        queryItem.className = 'query-item';
+                        queryItem.innerHTML = `
+                            <div class="query-time">${new Date(query.timestamp).toLocaleString('hu-HU')}</div>
+                            <div class="query-text">${query.question}</div>
+                            <div class="query-stats">
+                                <span>⏱️ ${query.response_time.toFixed(2)}s</span>
+                                <span>💰 $${query.cost.toFixed(4)}</span>
+                            </div>
+                        `;
+                        queriesList.appendChild(queryItem);
+                    });
+                } else {
+                    queriesList.innerHTML = '<p style="text-align: center; color: #95a5a6;">Még nincs lekérdezés</p>';
+                }
+            } catch (error) {
+                console.error('Error loading metrics:', error);
+            }
+        }
+        
+        // Load metrics on page load
+        loadMetrics();
+        
+        // Auto-refresh every 30 seconds
+        setInterval(loadMetrics, 30000);
+    </script>
+</body>
+</html>

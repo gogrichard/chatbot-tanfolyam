@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .dashboard-header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-section h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .rating-bar {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .rating-label {
+            width: 60px;
+            font-weight: 600;
+        }
+
+        .rating-progress {
+            flex: 1;
+            height: 20px;
+            background: #ecf0f1;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0 15px;
+        }
+
+        .rating-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.5s;
+        }
+
+        .rating-count {
+            width: 40px;
+            text-align: right;
+            color: #7f8c8d;
+        }
+
+        .trend-indicator {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .trend-improving {
+            background: #d5f4e6;
+            color: #27ae60;
+        }
+
+        .trend-declining {
+            background: #fadbd8;
+            color: #e74c3c;
+        }
+
+        .feedback-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .feedback-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .feedback-rating {
+            color: #f39c12;
+            font-size: 18px;
+        }
+
+        .feedback-time {
+            color: #95a5a6;
+            font-size: 12px;
+        }
+
+        .feedback-question {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .feedback-text {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 24px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .back-button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>💬 Felhasználói Visszajelzések Dashboard</h1>
+            <p>Analitika és statisztikák a felhasználói visszajelzésekről</p>
+            <div style="margin-top: 15px;">
+                <a href="/" class="back-button">← Vissza a chathez</a>
+            </div>
+        </div>
+
+        <!-- Main Stats -->
+        <div class="dashboard-section">
+            <h2>📊 Fő Mutatók</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">Összes visszajelzés</div>
+                    <div class="stat-value" id="total-feedback">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Átlagos értékelés</div>
+                    <div class="stat-value" id="avg-rating">0.0</div>
+                    <div class="stat-label">/ 5.0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Hasznos válaszok</div>
+                    <div class="stat-value" id="helpful-rate">0%</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Pontos válaszok</div>
+                    <div class="stat-value" id="accurate-rate">0%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rating Distribution -->
+        <div class="dashboard-section">
+            <h2>⭐ Értékelés eloszlás</h2>
+            <div id="rating-distribution"></div>
+        </div>
+
+        <!-- Trends -->
+        <div class="dashboard-section">
+            <h2>📈 Trendek</h2>
+            <div id="trends-section"></div>
+        </div>
+
+        <!-- Recent Feedback -->
+        <div class="dashboard-section">
+            <h2>🕒 Legutóbbi visszajelzések</h2>
+            <div id="recent-feedback"></div>
+        </div>
+    </div>
+
+    <script>
+        // Load feedback stats on page load
+        window.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('/api/feedback/stats');
+                const data = await response.json();
+
+                displayStats(data.stats);
+                displayTrends(data.trends);
+
+            } catch (error) {
+                console.error('Error loading feedback stats:', error);
+            }
+        });
+
+        function displayStats(stats) {
+            // Main stats
+            document.getElementById('total-feedback').textContent = stats.total_feedback;
+            document.getElementById('avg-rating').textContent = stats.avg_rating.toFixed(1);
+            document.getElementById('helpful-rate').textContent = stats.helpful_rate + '%';
+            document.getElementById('accurate-rate').textContent = stats.accurate_rate + '%';
+
+            // Rating distribution
+            const distDiv = document.getElementById('rating-distribution');
+            distDiv.innerHTML = '';
+
+            const maxCount = Math.max(...Object.values(stats.rating_distribution));
+
+            for (let i = 5; i >= 1; i--) {
+                const count = stats.rating_distribution[i] || 0;
+                const percentage = maxCount > 0 ? (count / maxCount * 100) : 0;
+
+                const barHtml = `
+                    <div class="rating-bar">
+                        <div class="rating-label">${i} ⭐</div>
+                        <div class="rating-progress">
+                            <div class="rating-fill" style="width: ${percentage}%"></div>
+                        </div>
+                        <div class="rating-count">${count}</div>
+                    </div>
+                `;
+                distDiv.innerHTML += barHtml;
+            }
+
+            // Recent feedback
+            const recentDiv = document.getElementById('recent-feedback');
+            if (stats.recent_feedback && stats.recent_feedback.length > 0) {
+                recentDiv.innerHTML = stats.recent_feedback.map(f => `
+                    <div class="feedback-item">
+                        <div class="feedback-header">
+                            <div class="feedback-rating">${'⭐'.repeat(f.rating)}</div>
+                            <div class="feedback-time">${new Date(f.timestamp).toLocaleString('hu-HU')}</div>
+                        </div>
+                        <div class="feedback-question">${f.question}</div>
+                        ${f.feedback_text ? `<div class="feedback-text">"${f.feedback_text}"</div>` : ''}
+                    </div>
+                `).join('');
+            } else {
+                recentDiv.innerHTML = '<p style="text-align: center; color: #95a5a6;">Még nincs visszajelzés</p>';
+            }
+        }
+
+        function displayTrends(trends) {
+            const trendsDiv = document.getElementById('trends-section');
+
+            if (trends.trend === 'no_data') {
+                trendsDiv.innerHTML = '<p style="text-align: center; color: #95a5a6;">Nincs elegendő adat a trend elemzéshez</p>';
+                return;
+            }
+
+            const trendClass = trends.improving ? 'trend-improving' : 'trend-declining';
+            const trendIcon = trends.improving ? '📈' : '📉';
+            const trendText = trends.improving ? 'Javuló trend' : 'Romló trend';
+
+            trendsDiv.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+                    <div class="trend-indicator ${trendClass}">
+                        ${trendIcon} ${trendText}
+                    </div>
+                    <div>
+                        <strong>Utolsó 10 átlag:</strong> ${trends.avg_rating_last_10.toFixed(2)} / 5.0
+                    </div>
+                    <div>
+                        <strong>Teljes átlag:</strong> ${trends.avg_rating_overall.toFixed(2)} / 5.0
+                    </div>
+                    <div>
+                        <strong>Változás:</strong> ${trends.change > 0 ? '+' : ''}${trends.change.toFixed(2)}
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

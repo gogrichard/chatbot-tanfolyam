@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRACE II AI Asszisztens</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚛 TRACE II AI Asszisztens</h1>
+            <p>Vezetési és pihenési idők betartására vonatkozó útmutató</p>
+            <div class="header-actions">
+                <button id="uploadButton" class="btn-secondary">📄 Dokumentum feltöltés</button>
+                <a href="/monitoring" target="_blank" class="btn-secondary">📊 Monitoring</a>
+                <a href="/feedback-dashboard" target="_blank" class="btn-secondary">💬 Feedback</a>
+            </div>
+        </header>
+
+        <main>
+            <div class="chat-container" id="chatContainer">
+                <div class="welcome-message">
+                    <h2>👋 Üdvözöllek!</h2>
+                    <p>Kérdezz bármit a TRACE II útmutatóval kapcsolatban. Például:</p>
+                    <ul>
+                        <li>"Mennyi a maximális napi vezetési idő?"</li>
+                        <li>"Milyen gyakran kell pihenőt tartani?"</li>
+                        <li>"Mik a heti vezetési időre vonatkozó szabályok?"</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="questionInput" 
+                        placeholder="Írd be a kérdésed..."
+                        rows="1"
+                    ></textarea>
+                    <button id="sendButton" class="btn-primary">
+                        <span class="send-text">Küldés</span>
+                        <span class="loading-spinner" style="display: none;">⏳</span>
+                    </button>
+                </div>
+                <div class="input-info">
+                    <span id="charCount">0 / 500</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📄 Dokumentum feltöltés</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Tölts fel egy PDF dokumentumot, amit az AI asszisztens feldolgozhat.</p>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+                    <div class="upload-prompt">
+                        <div style="font-size: 48px; margin-bottom: 10px;">📄</div>
+                        <p><strong>Kattints ide</strong> vagy húzd ide a PDF fájlt</p>
+                        <p style="font-size: 14px; color: #666;">Csak .pdf fájlok támogatottak</p>
+                    </div>
+                    <div id="fileInfo" style="display: none;">
+                        <div style="font-size: 32px; margin-bottom: 10px;">✅</div>
+                        <p id="fileName"></p>
+                        <button id="uploadSubmit" class="btn-primary">Feltöltés és feldolgozás</button>
+                    </div>
+                    <div id="uploadProgress" style="display: none;">
+                        <div style="font-size: 32px; margin-bottom: 10px;">⏳</div>
+                        <p>Dokumentum feldolgozása...</p>
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="uploadResult" style="display: none; margin-top: 20px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
